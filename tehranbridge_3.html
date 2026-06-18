@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TehranBridge — Iran Financial Intelligence Platform</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root{
+  --kav:#2E8B8B;--kav-dark:#1A5F6A;--kav-deeper:#0F3D4A;
+  --kav-light:#5BB5B5;--kav-pale:#E6F4F4;
+  --tx:#1a1a1a;--tx2:#555;--tx3:#888;
+  --bd:#e5e5e5;--bg:#fff;--bg2:#f8f8f8;
+  --up:#0F6E56;--dn:#993C1D;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--tx);background:var(--bg);}
+
+/* TOPBAR */
+.topbar{background:var(--kav-deeper);padding:6px 24px;display:flex;justify-content:space-between;align-items:center;}
+.topbar a{font-size:11px;color:rgba(255,255,255,.65);text-decoration:none;margin-right:14px;}
+.topbar a:hover{color:#fff;}
+.lang-btn{font-size:10px;padding:2px 8px;border:0.5px solid rgba(255,255,255,.3);border-radius:5px;background:transparent;color:rgba(255,255,255,.65);cursor:pointer;font-family:inherit;margin-left:3px;}
+.lang-btn.active{background:var(--kav-light);color:#fff;border-color:var(--kav-light);}
+
+/* NAV */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:11px 24px;border-bottom:2px solid var(--kav);background:var(--bg);}
+.logo-main{font-size:19px;font-weight:600;color:var(--kav-dark);letter-spacing:-.3px;}
+.logo-sub{font-size:10px;color:var(--tx3);letter-spacing:1.5px;text-transform:uppercase;}
+.nav-links a{font-size:12px;color:var(--tx2);text-decoration:none;padding:5px 9px;border-radius:5px;cursor:pointer;margin-left:2px;}
+.nav-links a:hover{background:var(--kav-pale);color:var(--kav-dark);}
+.nav-links a.active{background:var(--kav-pale);color:var(--kav-dark);font-weight:500;}
+.ai-btn{font-size:12px;padding:6px 13px;border-radius:5px;background:var(--kav);color:#fff;border:none;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:5px;}
+
+/* TICKER */
+.ticker{background:var(--kav-deeper);padding:6px 24px;display:flex;gap:26px;overflow-x:auto;}
+.ticker::-webkit-scrollbar{display:none;}
+.tick-item{display:flex;gap:5px;align-items:center;white-space:nowrap;}
+.tick-label{font-size:11px;color:rgba(255,255,255,.5);}
+.tick-val{font-size:12px;font-weight:500;color:#fff;}
+.up{color:#5DCAA5;}.dn{color:#F0997B;}
+.tick-chg{font-size:11px;}
+
+/* HERO — 2 col: center + right sidebar */
+.hero{display:grid;grid-template-columns:1fr 300px;border-bottom:0.5px solid var(--bd);}
+.hero-center{padding:28px 32px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-right:0.5px solid var(--bd);}
+.hero-logo{font-size:30px;font-weight:600;color:var(--kav-dark);letter-spacing:-.5px;margin-bottom:4px;}
+.hero-tagline{font-size:13px;color:var(--tx2);margin-bottom:22px;}
+.video-box{width:100%;max-width:400px;height:190px;background:var(--kav-pale);border:1.5px dashed var(--kav-light);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;}
+.play-btn{width:50px;height:50px;background:var(--kav);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.play-btn i{font-size:22px;color:#fff;margin-left:3px;}
+.video-label{font-size:12px;color:var(--kav-dark);font-weight:500;}
+.video-sub{font-size:11px;color:var(--tx3);}
+.hero-stats{display:flex;gap:28px;margin-top:18px;}
+.hstat-val{font-size:20px;font-weight:500;color:var(--kav-dark);}
+.hstat-label{font-size:10px;color:var(--tx3);}
+
+/* RIGHT SIDEBAR — tabbed market data */
+.hero-right{display:flex;flex-direction:column;}
+.mkt-tabs{display:flex;border-bottom:0.5px solid var(--bd);}
+.mkt-tab{flex:1;font-size:11px;padding:9px 4px;text-align:center;color:var(--tx2);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-.5px;}
+.mkt-tab.active{color:var(--kav-dark);border-bottom:2px solid var(--kav);font-weight:500;}
+.mkt-sec{display:none;padding:12px 14px;flex:1;overflow-y:auto;}
+.mkt-sec.active{display:block;}
+
+/* snapshot rows */
+.srow{display:flex;justify-content:space-between;padding:5px 0;border-bottom:0.5px solid var(--bd);font-size:12px;}
+.srow:last-child{border-bottom:none;}
+.srow-label{color:var(--tx2);}
+.srow-val{font-weight:500;}
+
+/* mini metrics */
+.mini-metric{background:var(--kav-pale);border-radius:7px;padding:9px 10px;border-left:2px solid var(--kav);margin-bottom:8px;}
+.mini-label{font-size:10px;color:var(--kav-dark);opacity:.75;margin-bottom:2px;}
+.mini-val{font-size:16px;font-weight:500;color:var(--kav-deeper);}
+.mini-chg{font-size:10px;margin-top:1px;}
+.mini-chg.sup{color:var(--up);}
+.mini-chg.sdn{color:var(--dn);}
+
+/* small table */
+.sm-table{width:100%;border-collapse:collapse;font-size:11px;}
+.sm-table th{text-align:left;padding:4px 5px;color:var(--kav-dark);font-weight:400;border-bottom:1px solid var(--kav-pale);background:var(--kav-pale);font-size:10px;}
+.sm-table td{padding:5px 5px;border-bottom:0.5px solid var(--bd);color:var(--tx);}
+.sm-table td.sup{color:var(--up);}
+.sm-table td.sdn{color:var(--dn);}
+.sm-table tr:hover td{background:var(--kav-pale);}
+.sm-table tr:last-child td{border-bottom:none;}
+
+/* NEWS STRIP below hero */
+.news-strip{padding:14px 24px;border-bottom:0.5px solid var(--bd);background:var(--bg2);}
+.news-strip-title{font-size:10px;color:var(--kav);letter-spacing:1px;text-transform:uppercase;font-weight:500;margin-bottom:10px;}
+.news-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.news-card{cursor:pointer;}
+.news-cat{font-size:10px;color:var(--kav);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;}
+.news-title{font-size:12px;font-weight:500;color:var(--tx);line-height:1.4;margin-bottom:2px;}
+.news-date{font-size:10px;color:var(--tx3);}
+
+/* MAIN CONTENT area (below news strip) */
+.main-content{padding:20px 24px;}
+.tb-page{display:none;}
+.tb-page.active{display:block;}
+.tb-sub{display:none;}
+.tb-sub.active{display:block;}
+
+/* invest tabs */
+.inv-tabs{display:flex;border-bottom:0.5px solid var(--bd);margin-bottom:16px;}
+.inv-tab{font-size:12px;padding:7px 14px;color:var(--tx2);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-.5px;white-space:nowrap;}
+.inv-tab.active{color:var(--kav-dark);border-bottom:2px solid var(--kav);font-weight:500;}
+.inv-tab:hover{color:var(--kav);}
+.inv-sec{display:none;}
+.inv-sec.active{display:block;}
+
+/* hero block */
+.block-hero{background:var(--kav-pale);border-left:4px solid var(--kav);border-radius:10px;padding:18px;margin-bottom:14px;}
+.block-tag{font-size:10px;color:var(--kav);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px;}
+.block-title{font-size:16px;font-weight:500;color:var(--kav-deeper);line-height:1.3;margin-bottom:7px;}
+.block-body{font-size:12px;color:var(--tx2);line-height:1.7;}
+.block-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;}
+.bstat{background:#fff;border-radius:7px;padding:10px;border:0.5px solid var(--kav-light);}
+.bstat-val{font-size:16px;font-weight:500;color:var(--kav-dark);}
+.bstat-label{font-size:10px;color:var(--tx3);margin-top:2px;}
+
+/* cards */
+.cards-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.icard{border:0.5px solid var(--kav-light);border-radius:10px;padding:14px;cursor:pointer;}
+.icard:hover{background:var(--kav-pale);}
+.icard-icon{font-size:18px;color:var(--kav);margin-bottom:6px;}
+.icard-title{font-size:13px;font-weight:500;color:var(--kav-deeper);margin-bottom:4px;}
+.icard-body{font-size:12px;color:var(--tx2);line-height:1.6;}
+.badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:20px;background:var(--kav-pale);color:var(--kav-dark);border:0.5px solid var(--kav-light);margin-top:7px;margin-right:3px;}
+.cta-bar{margin-top:14px;padding:14px 18px;background:var(--kav-deeper);border-radius:10px;display:flex;justify-content:space-between;align-items:center;}
+.cta-text{font-size:13px;color:rgba(255,255,255,.85);}
+.cta-btn{font-size:12px;padding:6px 14px;background:var(--kav-light);color:#fff;border:none;border-radius:5px;cursor:pointer;font-family:inherit;}
+
+/* services roadmap */
+.svc-intro{background:var(--kav-pale);border-left:4px solid var(--kav);border-radius:10px;padding:18px;margin-bottom:18px;}
+.svc-intro-title{font-size:16px;font-weight:500;color:var(--kav-deeper);margin-bottom:6px;}
+.svc-intro-body{font-size:12px;color:var(--tx2);line-height:1.7;}
+.roadmap{display:flex;flex-direction:column;margin-bottom:18px;}
+.rmap-step{display:grid;grid-template-columns:40px 1fr;gap:14px;padding-bottom:14px;position:relative;}
+.rmap-step:not(:last-child)::before{content:'';position:absolute;left:19px;top:40px;bottom:0;width:1px;background:var(--kav-light);}
+.rmap-num{width:40px;height:40px;background:var(--kav);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:500;flex-shrink:0;}
+.rmap-body{padding-top:8px;}
+.rmap-title{font-size:13px;font-weight:500;color:var(--kav-deeper);margin-bottom:4px;}
+.rmap-desc{font-size:12px;color:var(--tx2);line-height:1.6;}
+.rmap-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
+.rtag{font-size:10px;padding:2px 8px;border-radius:20px;background:var(--kav-pale);color:var(--kav-dark);border:0.5px solid var(--kav-light);}
+.svc-contact{background:var(--kav-deeper);border-radius:10px;padding:18px;}
+.svc-contact-title{font-size:14px;font-weight:500;color:#fff;margin-bottom:5px;}
+.svc-contact-body{font-size:12px;color:rgba(255,255,255,.7);margin-bottom:12px;line-height:1.6;}
+.svc-input{width:100%;padding:7px 10px;font-size:12px;border:0.5px solid var(--kav-light);border-radius:5px;background:rgba(255,255,255,.08);color:#fff;margin-bottom:7px;font-family:inherit;}
+.svc-input::placeholder{color:rgba(255,255,255,.4);}
+.svc-btn{font-size:12px;padding:8px 18px;background:var(--kav-light);color:#fff;border:none;border-radius:5px;cursor:pointer;font-family:inherit;}
+
+/* research */
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.res-card{border:0.5px solid var(--bd);border-radius:10px;padding:14px;cursor:pointer;}
+.res-card:hover{background:var(--kav-pale);border-color:var(--kav-light);}
+.res-cat{font-size:10px;color:var(--kav);letter-spacing:.5px;text-transform:uppercase;margin-bottom:3px;}
+.res-title{font-size:13px;font-weight:500;color:var(--tx);line-height:1.4;margin-bottom:3px;}
+.res-date{font-size:11px;color:var(--tx3);}
+
+/* links */
+.lnk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.lnk-card{border:0.5px solid var(--kav-light);border-radius:10px;padding:14px;text-align:center;cursor:pointer;}
+.lnk-card:hover{background:var(--kav-pale);}
+.lnk-icon{font-size:22px;color:var(--kav);margin-bottom:7px;}
+.lnk-title{font-size:12px;font-weight:500;color:var(--kav-deeper);margin-bottom:2px;}
+.lnk-desc{font-size:11px;color:var(--tx2);}
+
+/* AI */
+.ai-intro{background:var(--kav-pale);border-left:4px solid var(--kav);border-radius:10px;padding:14px;margin-bottom:12px;}
+.ai-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.ai-chip{font-size:11px;padding:5px 12px;border:0.5px solid var(--kav-light);border-radius:20px;color:var(--kav-dark);cursor:pointer;background:#fff;font-family:inherit;}
+.ai-chip:hover{background:var(--kav-pale);}
+.ai-box{border:0.5px solid var(--kav-light);border-radius:10px;overflow:hidden;margin-bottom:8px;}
+.ai-inner{padding:12px;min-height:140px;max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;}
+.msg{max-width:85%;}
+.msg-ai{align-self:flex-start;}
+.msg-user{align-self:flex-end;}
+.bubble{padding:8px 12px;border-radius:8px;font-size:12px;line-height:1.6;}
+.msg-ai .bubble{background:var(--kav-pale);color:var(--kav-deeper);}
+.msg-user .bubble{background:var(--kav);color:#fff;}
+.msg-label{font-size:10px;color:var(--tx3);margin-bottom:3px;}
+.msg-user .msg-label{text-align:right;}
+.ai-inputrow{display:flex;gap:7px;padding:9px 12px;border-top:0.5px solid var(--kav-light);background:#fff;}
+.ai-text{flex:1;padding:7px 9px;font-size:12px;border:0.5px solid var(--kav-light);border-radius:5px;background:#fff;color:var(--tx);font-family:inherit;}
+.ai-send{font-size:12px;padding:7px 13px;border-radius:5px;background:var(--kav);color:#fff;border:none;cursor:pointer;font-family:inherit;}
+
+/* FOOTER */
+.footer{border-top:2px solid var(--kav);}
+.footer-soc-bar{display:flex;justify-content:center;gap:30px;padding:16px 24px;border-bottom:0.5px solid var(--bd);background:var(--kav-pale);}
+.fsoc{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;}
+.fsoc i{font-size:24px;color:var(--kav-dark);}
+.fsoc:hover i{color:var(--kav);}
+.fsoc span{font-size:10px;color:var(--kav-dark);opacity:.7;}
+.footer-bot{display:flex;justify-content:space-between;align-items:center;padding:11px 24px;background:var(--kav-deeper);}
+.footer-brand{font-size:11px;color:rgba(255,255,255,.6);}
+.footer-links a{font-size:11px;color:rgba(255,255,255,.5);text-decoration:none;margin-left:12px;}
+.footer-links a:hover{color:#fff;}
+.footer-disc{font-size:10px;color:rgba(255,255,255,.4);padding:6px 24px 10px;text-align:center;background:var(--kav-deeper);}
+
+.ldot{display:inline-block;animation:blink 1s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div>
+    <a href="#">بورس تهران</a><a href="#">Borsa di Teheran</a><a href="#">Tehran Stock Exchange</a>
+    <a href="#">درباره ما</a><a href="#">Chi siamo</a><a href="#">About us</a>
+  </div>
+  <div>
+    <button class="lang-btn" onclick="setLang(this)">فا</button>
+    <button class="lang-btn active" onclick="setLang(this)">EN</button>
+    <button class="lang-btn" onclick="setLang(this)">IT</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <div><div class="logo-main">TehranBridge</div><div class="logo-sub">A DapezSolution Platform</div></div>
+  <div class="nav-links">
+    <a class="active" onclick="switchPage('home')">Home</a>
+    <a onclick="switchPage('invest')">Invest in Iran</a>
+    <a onclick="switchPage('services')">Our Services</a>
+    <a onclick="switchPage('research')">Research</a>
+    <a onclick="switchPage('links')">Links</a>
+    <a onclick="switchPage('ai')">AI Assistant</a>
+  </div>
+  <button class="ai-btn" onclick="switchPage('ai')"><i class="ti ti-sparkles"></i> Ask AI</button>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="tick-item"><span class="tick-label">USD/IRR</span><span class="tick-val">62,400</span><span class="tick-chg dn">▼ 0.4%</span></div>
+  <div class="tick-item"><span class="tick-label">EUR/IRR</span><span class="tick-val">67,100</span><span class="tick-chg up">▲ 0.2%</span></div>
+  <div class="tick-item"><span class="tick-label">XAU/USD</span><span class="tick-val">$3,321</span><span class="tick-chg up">▲ 0.8%</span></div>
+  <div class="tick-item"><span class="tick-label">Brent</span><span class="tick-val">$74.2</span><span class="tick-chg dn">▼ 1.1%</span></div>
+  <div class="tick-item"><span class="tick-label">TEDPIX</span><span class="tick-val">2,841,400</span><span class="tick-chg up">▲ 2.3%</span></div>
+  <div class="tick-item"><span class="tick-label">NIMA</span><span class="tick-val">56,200</span><span class="tick-chg dn">▼ 0.3%</span></div>
+  <div class="tick-item"><span class="tick-label">XAG/USD</span><span class="tick-val">$29.84</span><span class="tick-chg up">▲ 0.3%</span></div>
+  <div class="tick-item"><span class="tick-label">WTI</span><span class="tick-val">$71.8</span><span class="tick-chg dn">▼ 0.9%</span></div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <!-- CENTER -->
+  <div class="hero-center">
+    <div class="hero-logo">TehranBridge</div>
+    <div class="hero-tagline">Your gateway to Iran's financial markets & investment opportunities</div>
+    <div class="video-box" onclick="alert('ویدیو به زودی اضافه می‌شود')">
+      <div class="play-btn"><i class="ti ti-player-play"></i></div>
+      <div class="video-label">Welcome to TehranBridge</div>
+      <div class="video-sub">Investment opportunities in Iran — 2026</div>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-val">700+</div><div class="hstat-label">Listed companies</div></div>
+      <div class="hstat"><div class="hstat-val">85M</div><div class="hstat-label">Market size</div></div>
+      <div class="hstat"><div class="hstat-val">FA·EN·IT</div><div class="hstat-label">Languages</div></div>
+    </div>
+  </div>
+
+  <!-- RIGHT: tabbed market data -->
+  <div class="hero-right">
+    <div class="mkt-tabs">
+      <div class="mkt-tab active" onclick="switchMkt('snapshot',this)">Snapshot</div>
+      <div class="mkt-tab" onclick="switchMkt('global',this)">Global</div>
+      <div class="mkt-tab" onclick="switchMkt('tse',this)">TSE Top 50</div>
+    </div>
+
+    <div id="mkt-snapshot" class="mkt-sec active">
+      <div class="mini-metric"><div class="mini-label">TEDPIX</div><div class="mini-val">2,841,400</div><div class="mini-chg sup">▲ +2.3% today</div></div>
+      <div class="mini-metric"><div class="mini-label">NIMA Rate (USD/IRR)</div><div class="mini-val">56,200</div><div class="mini-chg sdn">▼ -0.3%</div></div>
+      <div class="mini-metric"><div class="mini-label">Gold (XAU/USD)</div><div class="mini-val">$3,321</div><div class="mini-chg sup">▲ +0.82%</div></div>
+      <div style="border-top:0.5px solid var(--bd);padding-top:10px;margin-top:4px;">
+        <div class="srow"><span class="srow-label">Market cap (T IRR)</span><span class="srow-val">58,400</span></div>
+        <div class="srow"><span class="srow-label">Trade value (B IRR)</span><span class="srow-val">8,240</span></div>
+        <div class="srow"><span class="srow-label">Advancing</span><span class="srow-val" style="color:var(--up)">312 ▲</span></div>
+        <div class="srow"><span class="srow-label">Declining</span><span class="srow-val" style="color:var(--dn)">88 ▼</span></div>
+        <div class="srow"><span class="srow-label">Brent Crude</span><span class="srow-val">$74.20 <span style="color:var(--dn);font-size:10px">▼1.1%</span></span></div>
+        <div class="srow"><span class="srow-label">Silver (XAG)</span><span class="srow-val">$29.84 <span style="color:var(--up);font-size:10px">▲0.3%</span></span></div>
+      </div>
+    </div>
+
+    <div id="mkt-global" class="mkt-sec">
+      <table class="sm-table">
+        <thead><tr><th>Currency</th><th>IRR</th><th>Chg</th></tr></thead>
+        <tbody>
+          <tr><td>USD</td><td>62,400</td><td class="sdn">-0.41%</td></tr>
+          <tr><td>EUR</td><td>67,100</td><td class="sup">+0.22%</td></tr>
+          <tr><td>GBP</td><td>78,500</td><td class="sup">+0.15%</td></tr>
+          <tr><td>AED</td><td>16,990</td><td class="sdn">-0.38%</td></tr>
+          <tr><td>CNY</td><td>8,620</td><td class="sup">+0.07%</td></tr>
+          <tr><td>TRY</td><td>1,840</td><td class="sdn">-0.90%</td></tr>
+          <tr><td>RUB</td><td>694</td><td class="sup">+0.11%</td></tr>
+          <tr><td>JPY</td><td>415</td><td class="sdn">-0.25%</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:10px;border-top:0.5px solid var(--bd);padding-top:8px;">
+        <div class="srow"><span class="srow-label">Gold XAU/USD</span><span class="srow-val" style="color:var(--up)">$3,321 ▲</span></div>
+        <div class="srow"><span class="srow-label">Silver XAG/USD</span><span class="srow-val" style="color:var(--up)">$29.84 ▲</span></div>
+        <div class="srow"><span class="srow-label">Brent Crude</span><span class="srow-val" style="color:var(--dn)">$74.20 ▼</span></div>
+        <div class="srow"><span class="srow-label">WTI Crude</span><span class="srow-val" style="color:var(--dn)">$71.80 ▼</span></div>
+      </div>
+    </div>
+
+    <div id="mkt-tse" class="mkt-sec">
+      <table class="sm-table">
+        <thead><tr><th>Symbol</th><th>IRR</th><th>USD*</th><th>Chg</th></tr></thead>
+        <tbody>
+          <tr><td><b>فارس</b></td><td>18,240</td><td>$0.32</td><td class="sup">+3.2%</td></tr>
+          <tr><td><b>فملی</b></td><td>9,870</td><td>$0.18</td><td class="sup">+2.8%</td></tr>
+          <tr><td><b>وبملت</b></td><td>4,120</td><td>$0.07</td><td class="sup">+1.9%</td></tr>
+          <tr><td><b>شستا</b></td><td>2,980</td><td>$0.05</td><td class="sup">+4.1%</td></tr>
+          <tr><td><b>نوری</b></td><td>42,100</td><td>$0.75</td><td class="sdn">-0.8%</td></tr>
+          <tr><td><b>پارسان</b></td><td>6,450</td><td>$0.11</td><td class="sup">+2.2%</td></tr>
+          <tr><td><b>کگل</b></td><td>7,820</td><td>$0.14</td><td class="sup">+1.4%</td></tr>
+          <tr><td><b>ذوب</b></td><td>3,340</td><td>$0.06</td><td class="sdn">-1.2%</td></tr>
+          <tr><td><b>اخابر</b></td><td>5,110</td><td>$0.09</td><td class="sup">+0.7%</td></tr>
+          <tr><td><b>شپنا</b></td><td>11,800</td><td>$0.21</td><td class="sup">+3.5%</td></tr>
+          <tr><td><b>فخوز</b></td><td>8,650</td><td>$0.15</td><td class="sup">+1.8%</td></tr>
+          <tr><td><b>شبندر</b></td><td>14,200</td><td>$0.25</td><td class="sup">+2.6%</td></tr>
+          <tr><td><b>کچاد</b></td><td>19,500</td><td>$0.35</td><td class="sdn">-0.4%</td></tr>
+          <tr><td><b>وپاسار</b></td><td>7,340</td><td>$0.13</td><td class="sup">+1.1%</td></tr>
+          <tr><td><b>وتجارت</b></td><td>2,140</td><td>$0.04</td><td class="sup">+0.9%</td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:10px;color:var(--tx3);margin-top:6px;">* USD = IRR ÷ NIMA (56,200)</div>
+    </div>
+  </div>
+</div>
+
+<!-- NEWS STRIP -->
+<div class="news-strip">
+  <div class="news-strip-title">Latest News</div>
+  <div class="news-grid">
+    <div class="news-card"><div class="news-cat">Breaking</div><div class="news-title">TEDPIX crosses 2.84M in post-ceasefire surge</div><div class="news-date">18 Jun · 2 min ago</div></div>
+    <div class="news-card"><div class="news-cat">Commodities</div><div class="news-title">Gold holds near $3,320 ahead of Fed commentary</div><div class="news-date">18 Jun · 14 min ago</div></div>
+    <div class="news-card"><div class="news-cat">Currency</div><div class="news-title">Dollar slips against rial for third consecutive session</div><div class="news-date">18 Jun · 31 min ago</div></div>
+    <div class="news-card"><div class="news-cat">Italia</div><div class="news-title">Delegazione italiana a Teheran per accordi commerciali</div><div class="news-date">18 Jun · 1hr ago</div></div>
+  </div>
+</div>
+
+<!-- MAIN PAGE CONTENT -->
+<div class="main-content">
+
+  <!-- HOME (placeholder) -->
+  <div id="page-home" class="tb-page active">
+    <div style="text-align:center;padding:40px 0;color:var(--tx3);">
+      <i class="ti ti-home" style="font-size:36px;color:var(--kav-light)"></i>
+      <div style="margin-top:10px;font-size:13px;">Use the menu above to explore Markets, Investment opportunities, or our Services.</div>
+    </div>
+  </div>
+
+  <!-- INVEST -->
+  <div id="page-invest" class="tb-page">
+    <div class="inv-tabs">
+      <div class="inv-tab active" onclick="switchInv('overview',this)">Overview</div>
+      <div class="inv-tab" onclick="switchInv('energy',this)">Energy & Resources</div>
+      <div class="inv-tab" onclick="switchInv('tech',this)">Tech & Fintech</div>
+      <div class="inv-tab" onclick="switchInv('capital',this)">Capital Markets</div>
+      <div class="inv-tab" onclick="switchInv('trade',this)">Trade & Industry</div>
+    </div>
+    <div id="inv-overview" class="inv-sec active">
+      <div class="block-hero"><div class="block-tag">Why Iran · Post-Ceasefire 2026</div><div class="block-title">A market of 85 million — largely untapped by global capital</div><div class="block-body">Following the June 2026 ceasefire framework, Iran's economy is entering a transformational phase. The rial is stabilizing, the TSE has surged, and strategic sectors are open for foreign partnership.</div><div class="block-stats"><div class="bstat"><div class="bstat-val">85M</div><div class="bstat-label">Population</div></div><div class="bstat"><div class="bstat-val">4th</div><div class="bstat-label">Oil reserves globally</div></div><div class="bstat"><div class="bstat-val">2nd</div><div class="bstat-label">Gas reserves globally</div></div></div></div>
+      <div class="cards-2">
+        <div class="icard" onclick="switchInv('energy',document.querySelectorAll('.inv-tab')[1])"><div class="icard-icon"><i class="ti ti-flame"></i></div><div class="icard-title">Energy & Resources</div><div class="icard-body">Oil, gas, petrochemical — Iran's largest competitive advantage.</div></div>
+        <div class="icard" onclick="switchInv('tech',document.querySelectorAll('.inv-tab')[2])"><div class="icard-icon"><i class="ti ti-device-mobile"></i></div><div class="icard-title">Tech & Fintech</div><div class="icard-body">60% under 35. Fastest-growing digital ecosystem in the region.</div></div>
+        <div class="icard" onclick="switchInv('capital',document.querySelectorAll('.inv-tab')[3])"><div class="icard-icon"><i class="ti ti-chart-candle"></i></div><div class="icard-title">Capital Markets</div><div class="icard-body">TSE — one of the most undervalued emerging markets globally.</div></div>
+        <div class="icard" onclick="switchInv('trade',document.querySelectorAll('.inv-tab')[4])"><div class="icard-icon"><i class="ti ti-truck"></i></div><div class="icard-title">Trade & Industry</div><div class="icard-body">Strategic hub between Europe, Central Asia, and the Gulf.</div></div>
+      </div>
+      <div class="cta-bar"><div class="cta-text">Ready to explore opportunities in Iran?</div><button class="cta-btn" onclick="switchPage('services')">View our services ↗</button></div>
+    </div>
+    <div id="inv-energy" class="inv-sec">
+      <div class="block-hero"><div class="block-tag">Energy & Resources</div><div class="block-title">The world's 4th largest oil reserve — open for partnership</div><div class="block-body">Iran holds over 155 billion barrels of proven oil reserves and the world's second-largest natural gas reserves. Post-ceasefire, petrochemical and energy sectors are actively seeking joint ventures and technology transfer.</div><div class="block-stats"><div class="bstat"><div class="bstat-val">155B</div><div class="bstat-label">Barrels proven oil</div></div><div class="bstat"><div class="bstat-val">34T m³</div><div class="bstat-label">Natural gas reserves</div></div><div class="bstat"><div class="bstat-val">40+</div><div class="bstat-label">Petrochemical complexes</div></div></div></div>
+      <div class="cards-2">
+        <div class="icard"><div class="icard-icon"><i class="ti ti-building-factory-2"></i></div><div class="icard-title">Petrochemical JVs</div><div class="icard-body">Joint ventures with NPC-affiliated companies. Feedstock at competitive rates.</div><span class="badge">Open to foreign equity</span></div>
+        <div class="icard"><div class="icard-icon"><i class="ti ti-solar-panel"></i></div><div class="icard-title">Renewable Energy</div><div class="icard-body">Solar and wind development zones. Government incentives for green investment.</div><span class="badge">Priority sector</span></div>
+        <div class="icard"><div class="icard-icon"><i class="ti ti-pipeline"></i></div><div class="icard-title">Infrastructure</div><div class="icard-body">Pipeline, refinery upgrade, and LNG terminal development opportunities.</div><span class="badge">Long-term contracts</span></div>
+        <div class="icard"><div class="icard-icon"><i class="ti ti-mountain"></i></div><div class="icard-title">Mining & Minerals</div><div class="icard-body">Copper, zinc, iron ore, and rare earth deposits in central Iran.</div><span class="badge">Low entry cost</span></div>
+      </div>
+      <div class="cta-bar"><div class="cta-text">Connect with Iranian energy sector partners</div><button class="cta-btn" onclick="switchPage('services')">Our services ↗</button></div>
+    </div>
+    <div id="inv-tech" class="inv-sec">
+      <div class="block-hero"><div class="block-tag">Tech & Fintech</div><div class="block-title">85 million people — 60% under 35, digitally native</div><div class="block-body">Iran has one of the most educated and tech-savvy populations in the Middle East. A thriving startup ecosystem has grown organically. Post-ceasefire, international capital is the missing ingredient.</div><div class="block-stats"><div class="bstat"><div class="bstat-val">+5,000</div><div class="bstat-label">Active startups</div></div><div class="bstat"><div class="bstat-val">78%</div><div class="bstat-label">Smartphone penetration</div></div><div class="bstat"><div class="bstat-val">$2.4B</div><div class="bstat-label">Digital economy</div></div></div></div>
+      <div class="cards-2">
+        <div class="icard"><div class="icard-icon"><i class="ti ti-credit-card"></i></div><div class="icard-title">Fintech & Payments</div><div class="icard-body">Digital banking, payment infrastructure, and wealth management platforms.</div><span class="badge">Fast-growing</span></div>
+        <div class="icard"><div class="icard-icon"><i class="ti ti-rocket"></i></div><div class="icard-title">Startup Ecosystem</div><div class="icard-body">SaaS, edtech, and healthtech startups seeking Series A/B capital.</div><span class="badge">Early stage</span></div>
+        <div class="icard"><div class="icard-icon"><i class="ti ti-cpu"></i></div><div class="icard-title">Software & AI</div><div class="icard-body">Strong engineering talent pool. Iran-origin engineers returning post-ceasefire.</div><span class="badge">Talent arbitrage</span></div>
+        <div class="icard"><div class="icard-icon"><i class="ti ti-shopping-cart"></i></div><div class="icard-title">E-commerce</div><div class="icard-body">Domestic platforms processing billions annually. Logistics partnerships available.</div><span class="badge">Scale-ready</span></div>
+      </div>
+      <div class="cta-bar"><div class="cta-text">Explore tech & startup opportunities</div><button class="cta-btn" onclick="switchPage('services')">Our services ↗</button></div>
+    </div>
+    <div id="inv-capital" class="inv-sec">
+      <div class="block-hero"><div class="block-tag">Capital Markets</div><div class="block-title">TSE — $120B market cap, P/E ratios at historic lows</div><div class="block-body">The Tehran Stock Exchange offers rare entry-point valuations for international investors entering post-ceasefire. Over 700 listed companies across energy, financials, metals, and consumer goods.</div><div class="block-stats"><div class="bstat"><div class="bstat-val">700+</div><div class="bstat-label">Listed companies</div></div><div class="bstat"><div class="bstat-val">~6x</div><div class="bstat-label">Average P/E</div></div><div class="bstat"><div class="bstat-val">+38%</div><div class="bstat-label">YTD TEDPIX</div></div></div></div>
+      <div class="cards-2">
+        <div class="icard"><div class="icard-icon"><i class="ti ti-chart-candle"></i></div><div class="icard-title">Equities</div><div class="icard-body">Access to TSE Top 50 blue-chips across energy, metals, banking.</div><span class="badge">High liquidity</span></div>
+        <div class="icard"><div class="icard-icon"><i class="ti ti-receipt"></i></div><div class="icard-title">Fixed Income</div><div class="icard-body">Sukuk, treasury bills, and FX-denominated income funds (صندوق ارزی).</div><span class="badge">~35–38% annual yield</span></div>
+        <div class="icard"><div class="icard-icon"><i class="ti ti-building-bank"></i></div><div class="icard-title">Investment Funds</div><div class="icard-body">ETFs and managed funds — Karizm, Firouzeh, Mellat. Low minimum investment.</div><span class="badge">Accessible</span></div>
+        <div class="icard"><div class="icard-icon"><i class="ti ti-arrows-exchange"></i></div><div class="icard-title">Derivatives</div><div class="icard-body">Options and futures on equities and commodities. Growing two-directional framework.</div><span class="badge">Expanding</span></div>
+      </div>
+      <div class="cta-bar"><div class="cta-text">Get capital markets access and brokerage guidance</div><button class="cta-btn" onclick="switchPage('services')">Our services ↗</button></div>
+    </div>
+    <div id="inv-trade" class="inv-sec">
+      <div class="block-hero"><div class="block-tag">Trade & Industry</div><div class="block-title">The crossroads of Europe, Central Asia, and the Gulf</div><div class="block-body">Iran's geographic position makes it one of the world's most strategic trade hubs. Italian, German, and Asian companies have historically been Iran's largest trade partners — and are returning post-ceasefire.</div><div class="block-stats"><div class="bstat"><div class="bstat-val">15</div><div class="bstat-label">Land & sea borders</div></div><div class="bstat"><div class="bstat-val">600M</div><div class="bstat-label">Reachable market</div></div><div class="bstat"><div class="bstat-val">Top 3</div><div class="bstat-label">Italy as trade partner</div></div></div></div>
+      <div class="cards-2">
+        <div class="icard"><div class="icard-icon"><i class="ti ti-wheat"></i></div><div class="icard-title">Agriculture & Food</div><div class="icard-body">Food processing and agri-tech. Strong Italian synergy and domestic demand.</div><span class="badge">Italian synergy</span></div>
+        <div class="icard"><div class="icard-icon"><i class="ti ti-tools"></i></div><div class="icard-title">Manufacturing</div><div class="icard-body">Automotive parts, machinery, and industrial equipment. Low-cost skilled labor.</div><span class="badge">JV ready</span></div>
+        <div class="icard"><div class="icard-icon"><i class="ti ti-ship"></i></div><div class="icard-title">Logistics & Transit</div><div class="icard-body">North-South corridor from Russia to Gulf. Free trade zones at Kish and Chabahar.</div><span class="badge">Strategic location</span></div>
+        <div class="icard"><div class="icard-icon"><i class="ti ti-building-community"></i></div><div class="icard-title">Industrial Zones</div><div class="icard-body">Special economic zones with tax incentives for foreign manufacturers and exporters.</div><span class="badge">Tax incentives</span></div>
+      </div>
+      <div class="cta-bar"><div class="cta-text">Connect with Iranian trade and industry partners</div><button class="cta-btn" onclick="switchPage('services')">Our services ↗</button></div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <div id="page-services" class="tb-page">
+    <div class="svc-intro">
+      <div class="svc-intro-title">From 0 to 100 — We handle everything for you in Iran</div>
+      <div class="svc-intro-body">Whether you are a foreign company exploring the Iranian market for the first time or an investor ready to commit capital, TehranBridge offers end-to-end advisory and execution services — from first market study to full operational launch.</div>
+    </div>
+    <div class="roadmap">
+      <div class="rmap-step"><div class="rmap-num">1</div><div class="rmap-body"><div class="rmap-title">Market Research & Feasibility Study</div><div class="rmap-desc">We analyse your sector, identify competitors, map regulatory requirements, and prepare a comprehensive feasibility study (طرح توجیهی) tailored to your business and investment goals.</div><div class="rmap-tags"><span class="rtag">طرح توجیهی</span><span class="rtag">Sector analysis</span><span class="rtag">Risk assessment</span><span class="rtag">Market sizing</span></div></div></div>
+      <div class="rmap-step"><div class="rmap-num">2</div><div class="rmap-body"><div class="rmap-title">Company Registration & Legal Setup</div><div class="rmap-desc">We manage the full company registration process — selecting the right legal structure (LLC, branch office, free-zone entity) and obtaining all required permits and licenses.</div><div class="rmap-tags"><span class="rtag">ثبت شرکت</span><span class="rtag">LLC / Branch</span><span class="rtag">Free zone</span><span class="rtag">Licensing</span></div></div></div>
+      <div class="rmap-step"><div class="rmap-num">3</div><div class="rmap-body"><div class="rmap-title">Local Partner & Talent Acquisition</div><div class="rmap-desc">We connect you with vetted Iranian business partners, distributors, and suppliers. We also assist with recruiting local management and key personnel for your Iran operations.</div><div class="rmap-tags"><span class="rtag">Partner matching</span><span class="rtag">Due diligence</span><span class="rtag">Recruitment</span><span class="rtag">HR setup</span></div></div></div>
+      <div class="rmap-step"><div class="rmap-num">4</div><div class="rmap-body"><div class="rmap-title">Marketing & Brand Entry</div><div class="rmap-desc">We develop your Iran market entry strategy — digital marketing in Persian, media planning, B2B outreach, and trade show representation to build brand presence from day one.</div><div class="rmap-tags"><span class="rtag">Digital marketing</span><span class="rtag">Persian content</span><span class="rtag">B2B outreach</span><span class="rtag">Trade shows</span></div></div></div>
+      <div class="rmap-step"><div class="rmap-num">5</div><div class="rmap-body"><div class="rmap-title">Financial & Banking Setup</div><div class="rmap-desc">We guide you through opening corporate bank accounts, setting up IRR/FX operations, connecting with investment funds, and structuring capital flows in compliance with Iranian regulations.</div><div class="rmap-tags"><span class="rtag">Banking setup</span><span class="rtag">FX management</span><span class="rtag">TSE access</span><span class="rtag">Fund management</span></div></div></div>
+      <div class="rmap-step"><div class="rmap-num">6</div><div class="rmap-body"><div class="rmap-title">Operational Launch & Ongoing Support</div><div class="rmap-desc">Once launched, we remain your in-country representative — providing regulatory monitoring, government liaison, quarterly reporting, and strategic advisory as your business grows.</div><div class="rmap-tags"><span class="rtag">Government liaison</span><span class="rtag">Reporting</span><span class="rtag">Compliance</span><span class="rtag">Growth advisory</span></div></div></div>
+    </div>
+    <div class="svc-contact">
+      <div class="svc-contact-title">Ready to enter the Iranian market?</div>
+      <div class="svc-contact-body">Tell us about your business and we will schedule a confidential consultation. We serve clients in English, Italian, and Persian.</div>
+      <input class="svc-input" type="text" placeholder="Your name & company" />
+      <input class="svc-input" type="email" placeholder="Business email" />
+      <input class="svc-input" type="text" placeholder="Your sector of interest" />
+      <button class="svc-btn">Request consultation ↗</button>
+    </div>
+  </div>
+
+  <!-- RESEARCH -->
+  <div id="page-research" class="tb-page">
+    <div class="res-grid">
+      <div class="res-card"><div class="res-cat">Market Analysis</div><div class="res-title">TSE post-ceasefire rally: how far can it go?</div><div class="res-date">18 June 2026 · 6 min read</div></div>
+      <div class="res-card"><div class="res-cat">Currency</div><div class="res-title">Rial stabilization: reading the signals</div><div class="res-date">17 June 2026 · 4 min read</div></div>
+      <div class="res-card"><div class="res-cat">Energy</div><div class="res-title">Noori Petrochemical: export potential under new framework</div><div class="res-date">16 June 2026 · 8 min read</div></div>
+      <div class="res-card"><div class="res-cat">Policy</div><div class="res-title">Four TSE reforms that could unlock foreign capital</div><div class="res-date">14 June 2026 · 5 min read</div></div>
+      <div class="res-card"><div class="res-cat">Fintech</div><div class="res-title">Iran's digital payments ecosystem: opportunity for foreign investors</div><div class="res-date">12 June 2026 · 7 min read</div></div>
+      <div class="res-card"><div class="res-cat">Italy–Iran</div><div class="res-title">Le opportunità per le aziende italiane nel mercato iraniano</div><div class="res-date">10 June 2026 · 5 min read</div></div>
+    </div>
+  </div>
+
+  <!-- LINKS -->
+  <div id="page-links" class="tb-page">
+    <div class="lnk-grid">
+      <div class="lnk-card"><div class="lnk-icon"><i class="ti ti-chart-line"></i></div><div class="lnk-title">TSETMC</div><div class="lnk-desc">Tehran Stock Exchange data</div></div>
+      <div class="lnk-card"><div class="lnk-icon"><i class="ti ti-building-bank"></i></div><div class="lnk-title">CBI — بانک مرکزی</div><div class="lnk-desc">Central Bank of Iran</div></div>
+      <div class="lnk-card"><div class="lnk-icon"><i class="ti ti-certificate"></i></div><div class="lnk-title">سازمان بورس</div><div class="lnk-desc">Securities & Exchange Org.</div></div>
+      <div class="lnk-card"><div class="lnk-icon"><i class="ti ti-world"></i></div><div class="lnk-title">Investing.com</div><div class="lnk-desc">Global markets & commodities</div></div>
+      <div class="lnk-card"><div class="lnk-icon"><i class="ti ti-currency-dollar"></i></div><div class="lnk-title">Bonbast.com</div><div class="lnk-desc">IRR exchange rates tracker</div></div>
+      <div class="lnk-card"><div class="lnk-icon"><i class="ti ti-file-analytics"></i></div><div class="lnk-title">ICE / Ministero IT</div><div class="lnk-desc">Italian trade agency — Iran desk</div></div>
+      <div class="lnk-card"><div class="lnk-icon"><i class="ti ti-brand-linkedin"></i></div><div class="lnk-title">LinkedIn</div><div class="lnk-desc">TehranBridge official page</div></div>
+      <div class="lnk-card"><div class="lnk-icon"><i class="ti ti-brand-telegram"></i></div><div class="lnk-title">Telegram</div><div class="lnk-desc">Daily updates FA / EN / IT</div></div>
+      <div class="lnk-card"><div class="lnk-icon"><i class="ti ti-mail"></i></div><div class="lnk-title">Newsletter</div><div class="lnk-desc">Weekly digest — free</div></div>
+    </div>
+  </div>
+
+  <!-- AI -->
+  <div id="page-ai" class="tb-page">
+    <div class="ai-intro">
+      <div style="font-size:13px;font-weight:500;color:var(--kav-deeper);margin-bottom:4px;display:flex;align-items:center;gap:7px;"><i class="ti ti-sparkles"></i> TehranBridge AI Assistant</div>
+      <div style="font-size:12px;color:var(--tx2);line-height:1.6;">سوال خود را درباره بازارهای مالی ایران بپرسید · Ask in FA, EN or IT about Iranian markets, investment & economy.</div>
+    </div>
+    <div class="ai-chips">
+      <button class="ai-chip" onclick="askChip('What sectors have the highest growth potential in Iran post-ceasefire?')">Post-ceasefire opportunities</button>
+      <button class="ai-chip" onclick="askChip('TSE Top 50 را تحلیل کن')">تحلیل TSE Top 50</button>
+      <button class="ai-chip" onclick="askChip('Come posso investire in Iran come azienda italiana?')">Investire in Iran 🇮🇹</button>
+      <button class="ai-chip" onclick="askChip('ریسک‌های سرمایه‌گذاری در بورس تهران چیست؟')">ریسک‌های بورس</button>
+      <button class="ai-chip" onclick="askChip('What services does TehranBridge offer for foreign companies entering Iran?')">Our services</button>
+    </div>
+    <div class="ai-box">
+      <div class="ai-inner" id="ai-msgs">
+        <div class="msg msg-ai"><div class="msg-label">TehranBridge AI</div><div class="bubble">سلام! من دستیار هوش مصنوعی TehranBridge هستم. سوالات خود را به فارسی، انگلیسی یا ایتالیایی بپرسید.</div></div>
+      </div>
+      <div class="ai-inputrow">
+        <input class="ai-text" id="ai-input" type="text" placeholder="سوال خود را بنویسید... · Ask in FA, EN or IT" />
+        <button class="ai-send" onclick="sendAI()">Send ↗</button>
+      </div>
+    </div>
+    <div style="font-size:10px;color:var(--tx3)">Powered by Claude · Not financial advice</div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-soc-bar">
+    <a class="fsoc" href="#"><i class="ti ti-brand-linkedin"></i><span>LinkedIn</span></a>
+    <a class="fsoc" href="#"><i class="ti ti-brand-x"></i><span>X</span></a>
+    <a class="fsoc" href="#"><i class="ti ti-brand-telegram"></i><span>Telegram</span></a>
+    <a class="fsoc" href="#"><i class="ti ti-brand-instagram"></i><span>Instagram</span></a>
+    <a class="fsoc" href="#"><i class="ti ti-brand-youtube"></i><span>YouTube</span></a>
+    <a class="fsoc" href="#"><i class="ti ti-brand-whatsapp"></i><span>WhatsApp</span></a>
+  </div>
+  <div class="footer-bot">
+    <span class="footer-brand">© 2026 TehranBridge · A DapezSolution Platform</span>
+    <div class="footer-links">
+      <a href="#">About</a><a href="#">Chi siamo</a><a href="#">درباره ما</a><a href="#">Contact</a><a href="#">Terms</a><a href="#">Privacy</a>
+    </div>
+  </div>
+  <div class="footer-disc">Data shown for demonstration purposes only · Not financial advice · Solo a scopo informativo · صرفاً جهت اطلاع‌رسانی</div>
+</div>
+
+<script>
+function switchPage(n){
+  document.querySelectorAll('.tb-page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('page-'+n).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>{if(a.getAttribute('onclick')&&a.getAttribute('onclick').includes("'"+n+"'"))a.classList.add('active');});
+}
+function switchMkt(n,el){
+  document.querySelectorAll('.mkt-sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.mkt-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('mkt-'+n).classList.add('active');
+  el.classList.add('active');
+}
+function switchInv(n,el){
+  document.querySelectorAll('.inv-sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.inv-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('inv-'+n).classList.add('active');
+  if(el&&el.classList)el.classList.add('active');
+}
+function setLang(el){document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');}
+function askChip(q){document.getElementById('ai-input').value=q;sendAI();}
+async function sendAI(){
+  const inp=document.getElementById('ai-input'),msgs=document.getElementById('ai-msgs');
+  const q=inp.value.trim();if(!q)return;inp.value='';
+  const ud=document.createElement('div');ud.className='msg msg-user';
+  ud.innerHTML='<div class="msg-label">You</div><div class="bubble">'+q.replace(/</g,'&lt;')+'</div>';
+  msgs.appendChild(ud);
+  const ad=document.createElement('div');ad.className='msg msg-ai';
+  ad.innerHTML='<div class="msg-label">TehranBridge AI</div><div class="bubble" id="ai-typing"><span class="ldot">●</span><span class="ldot" style="animation-delay:.2s">●</span><span class="ldot" style="animation-delay:.4s">●</span></div>';
+  msgs.appendChild(ad);msgs.scrollTop=msgs.scrollHeight;
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',
+      headers:{'Content-Type':'application/json','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:1000,
+        system:'You are TehranBridge AI, a financial assistant specialized in Iranian markets, TSE, currency, commodities, and investment in Iran. Expert in TehranBridge services: market research, feasibility studies, company registration, partner matching, marketing, and full market entry support for foreign companies. Answer concisely in the same language as the user (Persian, English, or Italian). Not a licensed financial advisor.',
+        messages:[{role:'user',content:q}]})});
+    const d=await r.json();
+    document.getElementById('ai-typing').textContent=d.content&&d.content[0]?d.content[0].text:'خطا در دریافت پاسخ.';
+  }catch(e){document.getElementById('ai-typing').textContent='خطا در اتصال به سرور.';}
+  msgs.scrollTop=msgs.scrollHeight;
+}
+document.getElementById('ai-input').addEventListener('keydown',e=>{if(e.key==='Enter')sendAI();});
+</script>
+</body>
+</html>
